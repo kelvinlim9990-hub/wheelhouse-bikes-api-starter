@@ -14,7 +14,7 @@ router.post("/", async (req, res) => {
     }
     const { rows } = await pool.query(
       "INSERT INTO rentals (user_id, bike_id, hours) VALUES ($1, $2, $3) RETURNING *",
-      [userId, bikeId, hours],
+      [hours, bikeId, userId],
     );
     res.status(201).json(rows[0]);
   } catch (err) {
