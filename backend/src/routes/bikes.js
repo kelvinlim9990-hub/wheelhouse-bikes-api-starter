@@ -1,17 +1,19 @@
-import { Router } from 'express'
-import { pool } from '../db.js'
+import { Router } from "express";
+import { pool } from "../db.js";
 
-const router = Router()
+const router = Router();
 
 // GET /bikes  ->  the bikes you can rent today
-router.get('/', async (req, res) => {
+router.get("/", async (req, res) => {
   try {
-    const { rows } = await pool.query('SELECT id, name, type, price_per_hour FROM bikes ORDER BY id')
-    res.json(rows)
+    const { rows } = await pool.query(
+      "SELECT id, name, category, price_per_hour FROM bikes ORDER BY id",
+    );
+    res.json(rows);
   } catch (err) {
-    console.error('GET /bikes failed:', err.stack)
-    res.status(500).json({ error: 'Internal server error' })
+    console.error("GET /bikes failed:", err.stack);
+    res.status(500).json({ error: "Internal server error" });
   }
-})
+});
 
-export default router
+export default router;
