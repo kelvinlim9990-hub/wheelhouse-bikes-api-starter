@@ -7,7 +7,7 @@ const router = Router();
 router.get("/", async (req, res) => {
   try {
     const { rows } = await pool.query(
-      "SELECT id, name, type, price_per_hour FROM bikes ORDER BY id",
+      "SELECT id, name, category, price_per_hour FROM bikes ORDER BY id",
     );
     res.json(rows);
   } catch (err) {
